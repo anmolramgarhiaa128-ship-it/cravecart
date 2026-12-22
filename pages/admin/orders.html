@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraveCart Admin - Orders</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="/public/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Mobile top bar -->
+<nav class="navbar navbar-dark d-md-none" style="background-color:#2b2b2b;">
+  <div class="container-fluid">
+    <button class="btn btn-outline-light" data-bs-toggle="offcanvas" data-bs-target="#adminOffcanvas">&#9776; Menu</button>
+    <span class="navbar-brand mb-0">Crave<span class="text-danger">Cart</span> Admin</span>
+  </div>
+</nav>
+
+<!-- Offcanvas sidebar for mobile -->
+<div class="offcanvas offcanvas-start admin-sidebar text-white" tabindex="-1" id="adminOffcanvas">
+  <div class="offcanvas-header">
+    <h5>Crave<span class="text-danger">Cart</span></h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0 px-3">
+    <a href="/admin/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="/admin/categories"><i class="bi bi-tags me-2"></i>Categories</a>
+    <a href="/admin/foods"><i class="bi bi-egg-fried me-2"></i>Food Items</a>
+    <a href="/admin/orders" class="active"><i class="bi bi-receipt me-2"></i>Orders</a>
+    <a href="#" onclick="adminLogout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+  </div>
+</div>
+
+<div class="d-flex">
+  <!-- Sidebar for desktop -->
+  <div class="admin-sidebar p-3 d-none d-md-block" style="width:250px; min-height:100vh;">
+    <h4 class="text-white mb-4">Crave<span class="text-danger">Cart</span></h4>
+    <a href="/admin/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="/admin/categories"><i class="bi bi-tags me-2"></i>Categories</a>
+    <a href="/admin/foods"><i class="bi bi-egg-fried me-2"></i>Food Items</a>
+    <a href="/admin/orders" class="active"><i class="bi bi-receipt me-2"></i>Orders</a>
+    <a href="#" onclick="adminLogout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+  </div>
+
+  <!-- Main content -->
+  <div class="flex-grow-1 p-4">
+    <h3 class="section-title mb-4">Orders</h3>
+
+    <div class="table-responsive">
+      <table class="table table-bordered bg-white align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Order Details / Update Status Modal -->
+<div class="modal fade" id="orderDetailsModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Order Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="orderDetailsBody"></div>
+      <div class="modal-footer justify-content-between">
+        <select class="form-select w-50" id="statusSelect">
+          <option value="Pending">Pending</option>
+          <option value="Preparing">Preparing</option>
+          <option value="Ready">Ready</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+        <button type="button" class="btn btn-cravecart" id="updateStatusBtn">Update Status</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/public/js/main.js"></script>
+<script src="/public/js/admin-common.js"></script>
+<script src="/public/js/admin-orders.js"></script>
+</body>
+</html>

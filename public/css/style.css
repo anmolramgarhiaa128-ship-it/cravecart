@@ -1,0 +1,320 @@
+/* ================================
+   CraveCart - Custom Styles
+   (Used together with Bootstrap 5)
+   ================================ */
+
+:root {
+  --cc-primary: #ff5722;
+  --cc-primary-dark: #e64a19;
+  --cc-dark: #2b2b2b;
+  --cc-light: #fff8f5;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cc-light);
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  color: #333;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  color: var(--cc-primary) !important;
+  font-size: 1.7rem;
+  letter-spacing: -0.5px;
+}
+
+.navbar-brand span {
+  color: var(--cc-dark);
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: #555;
+  padding: 8px 14px !important;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--cc-primary);
+  background-color: rgba(255, 87, 34, 0.08);
+}
+
+.navbar-nav .nav-link.active {
+  color: var(--cc-primary);
+  font-weight: 600;
+}
+
+#cartCountBadge {
+  font-size: 0.65rem;
+  vertical-align: top;
+  margin-left: 2px;
+}
+
+/* ---------- Hero Banner ---------- */
+.hero-banner {
+  position: relative;
+  background: linear-gradient(135deg, var(--cc-primary), #ff8a50);
+  color: #fff;
+  padding: 90px 20px;
+  border-radius: 0 0 40px 40px;
+  text-align: center;
+  margin-bottom: 50px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(255, 87, 34, 0.25);
+}
+
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.14) 0, transparent 40%),
+                     radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.14) 0, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-banner .container {
+  position: relative;
+}
+
+.hero-banner h1 {
+  font-weight: 800;
+  font-size: 3rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.hero-banner p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+}
+
+.hero-banner .btn-light {
+  border-radius: 30px;
+  padding: 12px 30px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hero-banner .btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Food Cards ---------- */
+.food-card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+}
+
+.food-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.14);
+}
+
+.food-card img {
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.35s ease;
+}
+
+.food-card:hover img {
+  transform: scale(1.06);
+}
+
+.food-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.food-price {
+  font-weight: 700;
+  color: var(--cc-primary);
+  font-size: 1.2rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn-cravecart {
+  background-color: var(--cc-primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 20px;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 12px rgba(255, 87, 34, 0.25);
+}
+
+.btn-cravecart:hover {
+  background-color: var(--cc-primary-dark);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(255, 87, 34, 0.32);
+}
+
+.btn-outline-secondary {
+  border-radius: 10px;
+}
+
+/* ---------- Category Filter Pills ---------- */
+.category-pill {
+  border-radius: 30px;
+  padding: 7px 20px;
+  margin: 4px;
+  border: 1px solid var(--cc-primary);
+  color: var(--cc-primary);
+  background: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.category-pill.active,
+.category-pill:hover {
+  background-color: var(--cc-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+}
+
+/* ---------- Cart ---------- */
+.cart-item-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.table {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+}
+
+/* ---------- Admin Dashboard Cards ---------- */
+.dashboard-card {
+  border-radius: 18px;
+  color: #fff;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card-icon {
+  font-size: 1.8rem;
+  opacity: 0.85;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.dashboard-card h2 {
+  font-weight: 800;
+  font-size: 2.2rem;
+  margin-bottom: 2px;
+}
+
+.bg-card-1 { background: linear-gradient(135deg, #ff5722, #ff8a50); }
+.bg-card-2 { background: linear-gradient(135deg, #3f51b5, #7986cb); }
+.bg-card-3 { background: linear-gradient(135deg, #009688, #4db6ac); }
+.bg-card-4 { background: linear-gradient(135deg, #9c27b0, #ba68c8); }
+
+/* ---------- Status Badges ---------- */
+.badge-pending, .badge-preparing, .badge-ready, .badge-delivered {
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.badge-pending { background-color: #ffc107; color: #664d03; }
+.badge-preparing { background-color: #17a2b8; }
+.badge-ready { background-color: #007bff; }
+.badge-delivered { background-color: #28a745; }
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--cc-dark);
+  color: #ccc;
+  padding: 30px 0;
+  margin-top: 60px;
+}
+
+/* ---------- Misc ---------- */
+.section-title {
+  font-weight: 700;
+  margin-bottom: 25px;
+  border-left: 5px solid var(--cc-primary);
+  padding-left: 12px;
+}
+
+/* ---------- Admin Sidebar ---------- */
+.admin-sidebar {
+  min-height: 100vh;
+  background-color: var(--cc-dark);
+}
+
+.admin-sidebar h4, .admin-sidebar h5 {
+  font-weight: 700;
+}
+
+.admin-sidebar a {
+  color: #ccc;
+  text-decoration: none;
+  display: block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+  background-color: var(--cc-primary);
+  color: #fff;
+}
+
+/* ---------- Forms ---------- */
+.form-control, .form-select {
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--cc-primary);
+  box-shadow: 0 0 0 0.2rem rgba(255, 87, 34, 0.15);
+}
+
+.input-group-text {
+  border-radius: 10px 0 0 10px;
+}
+
+.input-group .form-control {
+  border-radius: 0 10px 10px 0;
+}

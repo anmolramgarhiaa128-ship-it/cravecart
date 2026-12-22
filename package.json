@@ -1,0 +1,14 @@
+{
+  "name": "cravecart",
+  "version": "1.0.0",
+  "description": "CraveCart - Simple Restaurant Management System (Student Project)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.10.0"
+  }
+}
